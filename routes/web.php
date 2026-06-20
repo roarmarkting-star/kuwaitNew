@@ -56,6 +56,7 @@ Route::group([
         Route::get('calendar', [HomeController::class, 'calendar'])->name('calendar');
         Route::get('events', [HomeController::class, 'events'])->name('events');
         Route::get('projects', [HomeController::class, 'projects'])->name('projects');
+        Route::get('services', [HomeController::class, 'services'])->name('services');
 
         Route::post('add-message', [HomeController::class, 'add_message'])->name('add-message');
 

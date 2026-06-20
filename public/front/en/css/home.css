@@ -3923,6 +3923,26 @@ select.form-control {
 }
 /* ===== End competitions hub ===== */
 
+/* ===== Government services ===== */
+.services-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.service-card{ display:flex; flex-direction:column; align-items:center; text-align:center; gap:6px;
+  background:#fff; border:1px solid #eef0f4; border-radius:18px; padding:26px 18px;
+  box-shadow:0 6px 22px rgba(27,44,93,.06); transition:.25s; color:inherit; }
+.service-card:hover{ transform:translateY(-4px); box-shadow:0 12px 30px rgba(27,44,93,.12); color:inherit; }
+.service-icon{ width:60px; height:60px; border-radius:16px; background:#eef1f8; color:#1b2c5d;
+  display:flex; align-items:center; justify-content:center; margin-bottom:8px; transition:.25s; }
+.service-card:hover .service-icon{ background:#ff6700; color:#fff; }
+.service-name{ color:#1b2c5d; font-size:17px; font-weight:700; margin:0; }
+.service-desc{ color:#8a90a2; font-size:13px; }
+
+@media (max-width:767px){
+  .services-grid{ grid-template-columns:repeat(2,1fr); gap:14px; }
+}
+@media (max-width:420px){
+  .services-grid{ grid-template-columns:1fr; }
+}
+/* ===== End government services ===== */
+
 /* ===== Quran recitation contest ===== */
 .quran-actions{ text-align:center; margin-bottom:8px; }
 .quran-categories{ display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin:26px 0 10px; }

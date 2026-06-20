@@ -143,6 +143,10 @@
                             <a class="menu-link" href="{{route('projects', app()->getLocale())}}" title="">المشاريع</a>
                         </li>
 
+                        <li class="menu-item {{$page_count == 14 ? 'activelink' : ''}}">
+                            <a class="menu-link" href="{{route('services', app()->getLocale())}}" title="">الخدمات</a>
+                        </li>
+
                         <li class="menu-item {{$page_count == 12 ? 'activelink' : ''}}">
                             <a class="menu-link" href="{{route('calendar', app()->getLocale())}}" title="">التقويم</a>
                         </li>
@@ -190,6 +194,7 @@
                     <a href="{{route('competitions', app()->getLocale())}}" title="">المسابقات</a>
                     <a href="{{route('events', app()->getLocale())}}" title="">الفعاليات</a>
                     <a href="{{route('projects', app()->getLocale())}}" title="">المشاريع</a>
+                    <a href="{{route('services', app()->getLocale())}}" title="">الخدمات</a>
                     <a href="{{route('calendar', app()->getLocale())}}" title="">التقويم</a>
                 </nav>
                 <!-- ENd navmenu -->

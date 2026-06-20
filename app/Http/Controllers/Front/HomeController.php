@@ -144,6 +144,36 @@ class HomeController extends Controller
         return view('front.projects', compact('page_count'));
     }
 
+    public function services($locale)
+    {
+        $page_count = 14;
+
+        $db = \App\Models\Service::Active()->orderBy('order')->latest('id')->get();
+
+        if ($db->isEmpty()) {
+            // قيمة افتراضية إذا لم تُضف خدمات بعد من لوحة التحكم
+            $services = [
+                ['name' => 'مراكز الخدمة',   'desc' => 'مراكز الخدمة الرئيسية',      'icon' => 'service',  'url' => '#'],
+                ['name' => 'المستشفيات',     'desc' => 'المستشفيات والمراكز الصحية', 'icon' => 'hospital', 'url' => '#'],
+                ['name' => 'مراكز الشرطة',   'desc' => 'مراكز الشرطة والأمن',        'icon' => 'shield',   'url' => '#'],
+                ['name' => 'بلدية الكويت',   'desc' => 'خدمات البلدية الإلكترونية',  'icon' => 'building', 'url' => '#'],
+                ['name' => 'وزارة الداخلية', 'desc' => 'الخدمات الإلكترونية',        'icon' => 'gov',      'url' => '#'],
+                ['name' => 'وزارة التربية',  'desc' => 'الخدمات التعليمية',          'icon' => 'book',     'url' => '#'],
+            ];
+        } else {
+            $services = $db->map(function ($s) {
+                return [
+                    'name' => $s->name_ar,
+                    'desc' => $s->description_ar,
+                    'icon' => $s->icon ?: 'service',
+                    'url'  => $s->url ?: '#',
+                ];
+            })->toArray();
+        }
+
+        return view('front.services', compact('page_count', 'services'));
+    }
+
     public function news($locale)
     {
         try{
